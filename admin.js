@@ -481,20 +481,18 @@
     if (!isOwner()) { alert("Only the owner can publish changes."); return; }
     const token = $("ghToken").value.trim();
     if (!token) { msg("Paste your GitHub token first.", true); return; }
-    if (!confirm("Publish these changes to the live site?")) return;
-    const url = "https://api.github.com/repos/bowser78953/votingsrp/contents/data.js";
-    const h = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+    if (!confirm("Create a GitHub pull request for these changes? They will not go live until merged.")) return;
+    const button = $("pub");
+    button.disabled = true;
     try {
-      msg("Publishing...");
-      const cur = await fetch(url, { headers: h });
-      if (!cur.ok) throw new Error("Could not read data.js (" + cur.status + "). Check the token.");
-      const sha = (await cur.json()).sha;
-      const bytes = new TextEncoder().encode(fileText());
-      let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
-      const res = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: "Update data.js from admin panel", content: btoa(bin), sha, branch: "main" }) });
-      if (!res.ok) throw new Error("Publish failed (" + res.status + "). The token needs Contents: read & write.");
-      msg("Published! The live site updates in 1-2 minutes.");
-    } catch (err) { msg(err.message, true); }
+      msg("Creating a proposed update...");
+      const url = await window.proposeSiteUpdate(token, fileText());
+      msg("Pull request created. Review and merge it on GitHub before the changes go live: " + url);
+    } catch (err) {
+      msg(err.message, true);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   show();

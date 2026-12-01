@@ -193,13 +193,13 @@
 
     <section class="card hidden" data-p="publish">
       <h3>Publish Changes</h3>
-      <p>Changes only go live when you publish. Paste your GitHub token once and the button below publishes straight from here (the site updates in 1-2 minutes).</p>
-      <label for="ghToken">GitHub token (needs Contents: read &amp; write on the votingsrp repo; stays in this browser only)</label>
+      <p>Create a pull request, then review and merge it on GitHub before changes go live.</p>
+      <label for="ghToken">GitHub token (needs Contents and Pull requests: read &amp; write on the votingsrp repo; stays in this browser only)</label>
       <input id="ghToken" type="password" placeholder="github_pat_...">
-      <p><button class="btn blue" id="pub">Publish to Live Site</button> <button class="btn ghost" style="color:#b00020;border-color:#b00020" id="discard">Discard my draft</button></p>
+      <p><button class="btn blue" id="pub">Propose Changes</button> <button class="btn ghost" style="color:#b00020;border-color:#b00020" id="discard">Discard my draft</button></p>
       <div id="pubmsg" class="warn hidden"></div>
       <h3 style="margin-top:20px">Manual option</h3>
-      <p>Or download <code>data.js</code> and upload it to the repo on GitHub.</p>
+      <p>Or download <code>data.js</code> and propose the update in a GitHub pull request.</p>
       <p><button class="btn blue" id="dl">Download data.js</button> <button class="btn ghost" style="color:var(--blue);border-color:var(--blue)" id="copy">Copy to clipboard</button></p>
       <textarea class="code" id="out" readonly></textarea>
     </section>
@@ -209,6 +209,7 @@
 <script src="data.js"></script>
 <script type="module" src="firebase-config.js"></script>
 <script src="app.js"></script>
+<script src="publish-proposal.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
